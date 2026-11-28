@@ -1,4 +1,4 @@
-//! shameless reuse from https://github.com/stm32-rs/
+//! shameless reuse from <https://github.com/stm32-rs/>
 //! API for delays with the systick timer
 //!
 //! Please be aware of potential overflows when using `delay_us`.
