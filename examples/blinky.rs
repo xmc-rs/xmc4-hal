@@ -3,10 +3,10 @@
 
 extern crate panic_semihosting;
 use cortex_m_rt::entry;
-use embedded_hal::digital::StatefulOutputPin;
 use hal::pac;
 use hal::port::PortExt;
 use xmc4_hal as hal;
+use xmc4_hal::hal::digital::StatefulOutputPin;
 
 #[entry]
 fn main() -> ! {

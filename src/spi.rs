@@ -3,8 +3,7 @@
 use core::convert::Infallible;
 use core::ops::Deref;
 
-use embedded_hal::spi::{ErrorType, SpiBus};
-use embedded_hal_02::blocking::spi::{Transfer, Write as SpiWrite02};
+use embedded_hal_02::spi::{ErrorType, SpiBus};
 
 use crate::pac;
 use crate::scu::Clocks;
@@ -120,28 +119,5 @@ where
     fn flush(&mut self) -> Result<(), Self::Error> {
         while self.channel.regs().tcsr().read().tdv().bit_is_set() {}
         Ok(())
-    }
-}
-
-impl<C, SCK, MOSI, MISO> Transfer<u8> for Spi<C, SCK, MOSI, MISO>
-where
-    C: Deref<Target = pac::usic0_ch0::RegisterBlock>,
-{
-    type Error = Infallible;
-
-    fn transfer<'w>(&mut self, words: &'w mut [u8]) -> Result<&'w [u8], Self::Error> {
-        SpiBus::transfer_in_place(self, words)?;
-        Ok(words)
-    }
-}
-
-impl<C, SCK, MOSI, MISO> SpiWrite02<u8> for Spi<C, SCK, MOSI, MISO>
-where
-    C: Deref<Target = pac::usic0_ch0::RegisterBlock>,
-{
-    type Error = Infallible;
-
-    fn write(&mut self, words: &[u8]) -> Result<(), Self::Error> {
-        SpiBus::write(self, words)
     }
 }
