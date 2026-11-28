@@ -9,7 +9,6 @@ use crate::pac::WDT;
 use crate::scu::PeripheralClock;
 use crate::scu::{Clock, PeripheralReset, Scu};
 use crate::sealed::Sealed;
-use embedded_hal_02::watchdog::{Watchdog, WatchdogEnable};
 
 /// Bit value that clears the pre-warning alarm.
 const ALARM_CLEAR: u32 = 2;
@@ -155,22 +154,10 @@ impl Wdt {
     pub fn clear_alarm(&self) {
         self.wdt.wdtclr().write(|w| unsafe { w.bits(ALARM_CLEAR) });
     }
-}
 
-impl Watchdog for Wdt {
-    fn feed(&mut self) {
-        self.service();
-    }
-}
-
-impl WatchdogEnable for Wdt {
-    type Time = u32;
-
-    fn start<T>(&mut self, period: T)
-    where
-        T: Into<Self::Time>,
-    {
-        self.set_window_bounds(0, period.into());
-        Wdt::start(self);
+    /// Open the window from zero through `upper` and start the counter.
+    pub fn start_window(&mut self, upper: u32) {
+        self.set_window_bounds(0, upper);
+        self.start();
     }
 }

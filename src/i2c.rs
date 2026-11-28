@@ -2,7 +2,7 @@
 
 use core::ops::Deref;
 
-use embedded_hal::i2c::{
+use embedded_hal_02::i2c::{
     ErrorKind, ErrorType, I2c, NoAcknowledgeSource, Operation, SevenBitAddress,
 };
 

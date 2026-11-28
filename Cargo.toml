@@ -26,10 +26,8 @@ cortex-m = { version = "0.7.7", features = ["critical-section-single-core"] }
 nb = "1.1.0"
 cortex-m-rt = "0.7.3"
 void = { version = "1.0.2", default-features = false }
-cast = { version = "0.3.0", default-features = false }
-embedded-hal = "1.0.0"
 embedded-hal-nb = "1.0.0"
-embedded-hal-02 = { package = "embedded-hal", version = "1.0.0", features = ["unproven"] }
+embedded-hal-02 = { package = "embedded-hal", version = "1.0.0" }
 
 [features]
 device-selected = []
