@@ -20,11 +20,9 @@
 //! }
 //! ```
 
-use cast::{u16, u32};
 use cortex_m::peripheral::syst::SystClkSource;
 use cortex_m::peripheral::SYST;
-use embedded_hal::delay::DelayNs;
-use embedded_hal_02::blocking::delay::{DelayMs, DelayUs};
+use embedded_hal_02::delay::DelayNs;
 
 use crate::scu::Clocks;
 use crate::time::Hertz;
@@ -72,6 +70,17 @@ impl Delay {
             while (start_count.wrapping_sub(SYST::get_current()) % SYSTICK_RANGE) < current_ticks {}
         }
     }
+
+    /// Delay for `ms` milliseconds.
+    pub fn delay_ms(&mut self, ms: impl Into<u32>) {
+        let mut ms = ms.into();
+        const MAX_MS: u32 = 0x0000_FFFF;
+        while ms != 0 {
+            let current_ms = if ms <= MAX_MS { ms } else { MAX_MS };
+            self.delay_us_inner(current_ms.saturating_mul(1_000));
+            ms -= current_ms;
+        }
+    }
 }
 
 impl DelayNs for Delay {
@@ -83,48 +92,5 @@ impl DelayNs for Delay {
 
     fn delay_us(&mut self, us: u32) {
         self.delay_us_inner(us);
-    }
-}
-
-impl DelayMs<u32> for Delay {
-    fn delay_ms(&mut self, mut ms: u32) {
-        const MAX_MS: u32 = 0x0000_FFFF;
-        while ms != 0 {
-            let current_ms = if ms <= MAX_MS { ms } else { MAX_MS };
-            DelayUs::delay_us(self, current_ms * 1_000);
-            ms -= current_ms;
-        }
-    }
-}
-
-impl DelayMs<u16> for Delay {
-    fn delay_ms(&mut self, ms: u16) {
-        // Call delay_us directly, so we don't have to use the additional
-        // delay loop the u32 variant uses
-        DelayUs::delay_us(self, u32(ms) * 1_000);
-    }
-}
-
-impl DelayMs<u8> for Delay {
-    fn delay_ms(&mut self, ms: u8) {
-        DelayMs::delay_ms(self, u16(ms));
-    }
-}
-
-impl DelayUs<u32> for Delay {
-    fn delay_us(&mut self, us: u32) {
-        self.delay_us_inner(us);
-    }
-}
-
-impl DelayUs<u16> for Delay {
-    fn delay_us(&mut self, us: u16) {
-        DelayUs::delay_us(self, u32(us))
-    }
-}
-
-impl DelayUs<u8> for Delay {
-    fn delay_us(&mut self, us: u8) {
-        DelayUs::delay_us(self, u32(us))
     }
 }

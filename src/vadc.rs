@@ -2,8 +2,6 @@
 
 use core::ops::Deref;
 
-use embedded_hal_02::adc::{Channel, OneShot};
-
 use crate::pac::{self, VADC, VADC_G0, VADC_G1};
 #[cfg(not(feature = "xmc4500"))]
 use crate::scu::PeripheralClock;
@@ -469,10 +467,9 @@ pub struct Group<G> {
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 pub struct AdcChannel<const N: u8>;
 
-impl<const N: u8> Channel<Vadc> for AdcChannel<N> {
-    type ID = u8;
-
-    fn channel() -> Self::ID {
+impl<const N: u8> AdcChannel<N> {
+    /// Channel index inside the conversion group.
+    pub const fn index(&self) -> u8 {
         N
     }
 }
@@ -589,20 +586,15 @@ where
             None
         }
     }
-}
 
-impl<G, const N: u8> OneShot<Vadc, u16, AdcChannel<N>> for Group<G>
-where
-    G: Deref<Target = pac::vadc_g0::RegisterBlock>,
-{
-    type Error = u8;
-
-    fn read(&mut self, _channel: &mut AdcChannel<N>) -> nb::Result<u16, Self::Error> {
+    /// Power the group, queue `channel`, and wait until its result is valid.
+    pub fn convert<const N: u8>(&mut self, channel: &AdcChannel<N>) -> Result<u16, u8> {
+        let index = channel.index();
         self.power_up();
         self.enable_queue();
-        self.start(N).map_err(nb::Error::Other)?;
+        self.start(index)?;
         loop {
-            if let Some(value) = self.result(usize::from(N)) {
+            if let Some(value) = self.result(usize::from(index)) {
                 return Ok(value);
             }
         }
