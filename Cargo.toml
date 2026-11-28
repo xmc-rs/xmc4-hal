@@ -29,7 +29,7 @@ void = { version = "1.0.2", default-features = false }
 cast = { version = "0.3.0", default-features = false }
 embedded-hal = "1.0.0"
 embedded-hal-nb = "1.0.0"
-embedded-hal-02 = { package = "embedded-hal", version = "0.2.7", features = ["unproven"] }
+embedded-hal-02 = { package = "embedded-hal", version = "1.0.0", features = ["unproven"] }
 
 [features]
 device-selected = []
