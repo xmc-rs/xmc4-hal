@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: actions-rust-lang/audit@v1
+      - uses: actions-rust-lang/audit@v1.2.7
 
   docs:
     name: Docs
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install Toolchains
-        uses: actions-rust-lang/setup-rust-toolchain@v2
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           toolchain: 'stable'
           target: 'thumbv7em-none-eabihf'
@@ -30,13 +30,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install nightly toolchain with rustfmt available
-        uses: actions-rust-lang/setup-rust-toolchain@v2
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
           toolchain: nightly
           components: rustfmt
           build-warnings: warn
       - name: Run cargo fmt
-        uses: actions-rust-lang/rustfmt@v1
+        uses: actions-rust-lang/rustfmt@v1.1.2
 
 #   test:
 #     needs: [format, docs]
@@ -49,9 +49,9 @@ jobs:
 #     name: Test-${{ matrix.rust-channel }}-x86_64-unknown-linux-gnu-${{ matrix.device }}
 #     runs-on: ubuntu-latest
 #     steps:
-#       - uses: actions/checkout@v4.1.1
+#       - uses: actions/checkout@v7.0.1
 #       - name: Install toolchain
-#         uses: actions-rust-lang/setup-rust-toolchain@v2
+#         uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
 #         with:
 #             toolchain: ${{ matrix.rust-channel }}
 #             target: 'x86_64-unknown-linux-gnu'
@@ -71,7 +71,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
             toolchain: ${{ matrix.rust-channel }}
             target: ${{ matrix.rust-target }}
@@ -91,7 +91,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Setup toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
             toolchain: 'stable'
             target: 'thumbv7em-none-eabihf'
@@ -113,7 +113,7 @@ jobs:
       created: ${{ steps.release.outputs.release_created }}
 
     steps:
-      - uses: googleapis/release-please@v17
+      - uses: googleapis/release-please-action@v5.0.0
         id: release
         with:
           release-type: rust
@@ -128,14 +128,14 @@ jobs:
     environment: crates.io
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Install toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v2
+        uses: actions-rust-lang/setup-rust-toolchain@v2.0.1
         with:
             toolchain: stable
             target: thumbv7em-none-eabihf
             build-warnings: warn
-      - uses: swatinem/rust-cache@v2
+      - uses: swatinem/rust-cache@v2.9.3
 
       - name: Publish
       # https://doc.rust-lang.org/cargo/reference/config.html?highlight=CARGO_REGISTRY_TOKEN#credentials
