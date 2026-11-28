@@ -1,12 +1,13 @@
 //! CCU4 capture/compare modules.
 //!
 //! Each module owns its four slices. A slice in compare mode implements
-//! [`embedded_hal_02::PwmPin`]. Period and compare values are written to the
+//! [`crate::hal::pwm::SetDutyCycle`]. Period and compare values are written to the
 //! shadow registers and transferred with `GCSS`.
 
+use core::convert::Infallible;
 use core::ops::Deref;
 
-use embedded_hal_02::PwmPin;
+use embedded_hal_02::pwm::{ErrorType, SetDutyCycle};
 
 use crate::pac::{self, CCU40, CCU41};
 #[cfg(not(feature = "xmc4500"))]
@@ -488,27 +489,17 @@ impl<'a> Slice<'a> {
     }
 }
 
-impl<'a> PwmPin for Slice<'a> {
-    type Duty = u16;
+impl<'a> ErrorType for Slice<'a> {
+    type Error = Infallible;
+}
 
-    fn disable(&mut self) {
-        self.stop();
-    }
-
-    fn enable(&mut self) {
-        self.init_compare();
-        self.start();
-    }
-
-    fn get_duty(&self) -> Self::Duty {
-        self.compare()
-    }
-
-    fn get_max_duty(&self) -> Self::Duty {
+impl<'a> SetDutyCycle for Slice<'a> {
+    fn max_duty_cycle(&self) -> u16 {
         self.period()
     }
 
-    fn set_duty(&mut self, duty: Self::Duty) {
+    fn set_duty_cycle(&mut self, duty: u16) -> Result<(), Self::Error> {
         self.set_compare(duty);
+        Ok(())
     }
 }

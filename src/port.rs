@@ -6,11 +6,7 @@
 use core::convert::Infallible;
 use core::marker::PhantomData;
 
-use embedded_hal::digital::{ErrorType, InputPin, OutputPin, StatefulOutputPin};
-use embedded_hal_02::digital::v2::{
-    InputPin as InputPin02, OutputPin as OutputPin02, StatefulOutputPin as StatefulOutputPin02,
-    ToggleableOutputPin as ToggleableOutputPin02,
-};
+use embedded_hal_02::digital::{ErrorType, InputPin, OutputPin, StatefulOutputPin};
 
 use crate::Sealed;
 
@@ -343,45 +339,6 @@ macro_rules! pin {
             fn is_set_low(&mut self) -> Result<bool, Self::Error> {
                 Ok(!self.read_output())
             }
-            fn toggle(&mut self) -> Result<(), Self::Error> {
-                self.toggle_output();
-                Ok(())
-            }
-        }
-
-        impl<MODE: InputMode> InputPin02 for $P<Input<MODE>> {
-            type Error = Infallible;
-            fn is_high(&self) -> Result<bool, Self::Error> {
-                Ok(self.read_input())
-            }
-            fn is_low(&self) -> Result<bool, Self::Error> {
-                Ok(!self.read_input())
-            }
-        }
-
-        impl<MODE: OutputMode> OutputPin02 for $P<Output<MODE>> {
-            type Error = Infallible;
-            fn set_low(&mut self) -> Result<(), Self::Error> {
-                self.set_output_low();
-                Ok(())
-            }
-            fn set_high(&mut self) -> Result<(), Self::Error> {
-                self.set_output_high();
-                Ok(())
-            }
-        }
-
-        impl<MODE: OutputMode> StatefulOutputPin02 for $P<Output<MODE>> {
-            fn is_set_high(&self) -> Result<bool, Self::Error> {
-                Ok(self.read_output())
-            }
-            fn is_set_low(&self) -> Result<bool, Self::Error> {
-                Ok(!self.read_output())
-            }
-        }
-
-        impl<MODE: OutputMode> ToggleableOutputPin02 for $P<Output<MODE>> {
-            type Error = Infallible;
             fn toggle(&mut self) -> Result<(), Self::Error> {
                 self.toggle_output();
                 Ok(())

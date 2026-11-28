@@ -3,8 +3,9 @@
 //! The crate sits on the `xmc4xxx` peripheral access crates. Pick exactly one
 //! device feature (`xmc4100` … `xmc4800`). Drivers follow the stm32-rs model:
 //! extension traits consume a PAC peripheral, clocks come from [`scu`], and
-//! `embedded-hal` 1.0 traits are implemented where a trait exists. Watchdog,
-//! PWM, and ADC use `embedded-hal` 0.2, re-exported as [`hal_02`].
+//! `embedded-hal` 1.0 traits are implemented where a trait exists. [`hal_02`]
+//! is that same 1.0 crate. Watchdog and ADC keep inherent methods, because
+//! embedded-hal 1.0 has no traits for them.
 
 #![no_std]
 #![allow(clippy::new_without_default)]
@@ -55,7 +56,7 @@ pub mod delay;
 pub mod prelude;
 pub mod time;
 
-pub use embedded_hal as hal;
+pub use embedded_hal_02 as hal;
 pub use embedded_hal_02 as hal_02;
 pub use embedded_hal_nb as hal_nb;
 pub use nb;
