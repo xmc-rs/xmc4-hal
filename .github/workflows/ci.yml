@@ -16,10 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install Toolchains
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: 'stable'
           target: 'thumbv7em-none-eabihf'
+          build-warnings: warn
       - name: Cargo Doc
         run: cargo doc --verbose --no-deps --document-private-items --features=xmc4100
 
@@ -29,10 +30,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install nightly toolchain with rustfmt available
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
           toolchain: nightly
           components: rustfmt
+          build-warnings: warn
       - name: Run cargo fmt
         uses: actions-rust-lang/rustfmt@v1
 
@@ -69,10 +71,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Install toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
             toolchain: ${{ matrix.rust-channel }}
             target: ${{ matrix.rust-target }}
+            build-warnings: warn
       - name: Cargo Check
         run: cargo check --target ${{ matrix.rust-target }} --features=${{ matrix.device }}
       - name: Cargo Build
@@ -88,10 +91,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - name: Setup toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
             toolchain: 'stable'
             target: 'thumbv7em-none-eabihf'
+            build-warnings: warn
       - name: Build Examples
         run: cargo build --examples --features=${{ matrix.device }} --target=thumbv7em-none-eabihf
 
@@ -126,10 +130,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: actions-rust-lang/setup-rust-toolchain@v2
         with:
             toolchain: stable
             target: thumbv7em-none-eabihf
+            build-warnings: warn
       - uses: swatinem/rust-cache@v2
 
       - name: Publish
