@@ -1,0 +1,7 @@
+# cortex-m 0.7 re-exports bare_metal::{CriticalSection, Mutex, Nr} and implements
+# InterruptNumber for bare_metal::Nr. That dependency is not optional, and no
+# published cortex-m release removes it. This crate does not use bare-metal
+# itself. Drop this ignore when cortex-m no longer depends on it.
+# https://github.com/xmc-rs/xmc4-hal/issues/308
+[advisories]
+ignore = ["RUSTSEC-2026-0110"]
