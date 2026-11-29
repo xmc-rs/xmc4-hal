@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0](https://github.com/xmc-rs/xmc4-hal/compare/v0.5.7...v0.6.0) (2026-11-29)
+
+
+### Features
+
+* remaining module implementations ([#303](https://github.com/xmc-rs/xmc4-hal/issues/303)) ([4fdeba3](https://github.com/xmc-rs/xmc4-hal/commit/4fdeba30d89569703103539589a88b01252a19fe))
+
+
+### Bug Fixes
+
+* **ci:** pin GitHub Actions to their latest patch versions ([#305](https://github.com/xmc-rs/xmc4-hal/issues/305)) ([a176274](https://github.com/xmc-rs/xmc4-hal/commit/a176274a0fb9fbc600bc356e480bb3ce7aead3c7))
+* **deps:** update rust crate embedded-hal-02 to v1 ([#304](https://github.com/xmc-rs/xmc4-hal/issues/304)) ([435c6c9](https://github.com/xmc-rs/xmc4-hal/commit/435c6c93966d1e7ac59eaa6b1c926deacd4575bd))
+* **deps:** update xmc pac crates ([#295](https://github.com/xmc-rs/xmc4-hal/issues/295)) ([bfbe0c9](https://github.com/xmc-rs/xmc4-hal/commit/bfbe0c9ca93f2e9bc1ea5f9d7361804eae7279f4))
+* improving rtc ([d7ce024](https://github.com/xmc-rs/xmc4-hal/commit/d7ce0249f7a96fe5c0685d856daabd03371c6d5f))
+
 ## [0.5.7](https://github.com/xmc-rs/xmc4-hal/compare/v0.5.6...v0.5.7) (2024-12-01)
 
 
