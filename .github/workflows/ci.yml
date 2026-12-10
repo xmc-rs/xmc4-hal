@@ -113,7 +113,7 @@ jobs:
       created: ${{ steps.release.outputs.release_created }}
 
     steps:
-      - uses: googleapis/release-please-action@v5.0.1
+      - uses: googleapis/release-please-action@v5.0.2
         id: release
         with:
           release-type: rust
